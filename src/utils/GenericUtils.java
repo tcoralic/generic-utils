@@ -14,18 +14,18 @@ public class GenericUtils {
      */
     public static <T> void reverse(T[] array) {
 
-        int left = 0;
-        int right = array.length - 1;
+        int left = 0; // pointer at the start of the array
+        int right = array.length - 1; // pointer at the end of the array
 
-        // Swap elements until the middle is reached
+        // loop and swap until the two pointers meet in the middle
         while (left < right) {
 
-            T temp = array[left];
-            array[left] = array[right];
-            array[right] = temp;
+            T temp = array[left]; // temporarily store the element at the left pointer
+            array[left] = array[right]; // element at the right -> left position
+            array[right] = temp; // stored element to the right position
 
-            left++;
-            right--;
+            left++; // move left pointer one step to the right
+            right--; // move the right pointer one step to the left
         }
     }
     /**
@@ -34,17 +34,16 @@ public class GenericUtils {
      *
      * @param array array containing numbers
      * @param <T> subclass of Number
-     * @return sum of all numbers as double
      */
     public static <T extends Number> double sum(T[] array) {
 
-        double total = 0;
+        double total = 0; // initialise total sum to 0
 
-        for (T value : array) {
+        for (T value : array) { // loop over each element in the array
 
-            total += value.doubleValue();
+            total += value.doubleValue(); // convert the number to double and add it to total
         }
 
-        return total;
+        return total; // return the final sum
     }
 }
